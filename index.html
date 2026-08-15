@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PedagoFiche</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#173A5E">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-leks">
+      <span>L</span><span>E</span><span>K</span><span>'</span><span>S</span>
+    </div>
+    <div class="splash-tagline">S E R V I C E S</div>
+    <div class="splash-app">
+      <img src="assets/icon-192.png" alt="" class="splash-logo">
+      <div class="splash-appname">PedagoFiche <span>mobile</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ÉCRAN D'ACCUEIL -->
+  <header class="topbar">
+    <img src="assets/icon-192.png" alt="" class="topbar-logo">
+    <div>
+      <h1>PedagoFiche</h1>
+      <p class="subtitle">Générateur de fiches pédagogiques</p>
+    </div>
+    <button id="btnMesFiches" class="mes-fiches-btn" title="Mes fiches">📁</button>
+  </header>
+
+  <div id="mesFichesOverlay" class="overlay" style="display:none;"></div>
+  <div id="previewOverlay" class="overlay" style="display:none;"></div>
+
+  <nav class="stepnav">
+    <select id="gotoStep" aria-label="Aller à"></select>
+    <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+    <span id="progressPct">0%</span>
+  </nav>
+
+  <main id="stepContainer" class="step-container"></main>
+
+  <footer class="wizard-footer">
+    <button id="btnPrev" class="btn btn-ghost">◂ Précédent</button>
+    <button id="btnNext" class="btn btn-primary">Suivant ▸</button>
+  </footer>
+
+  <p class="brand-footer">Une question, un besoin d'assistance ? +228 96 30 59 42 · leksservices@gmail.com</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  const splashEl = document.getElementById("splash");
+  const removeSplash = () => splashEl && splashEl.remove();
+  splashEl.addEventListener("click", removeSplash);
+  setTimeout(removeSplash, 3300);
+</script>
+<script src="data.js"></script>
+<script src="storage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
